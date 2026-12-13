@@ -38,7 +38,13 @@ function toast(msg) {
 // ---------- data ----------
 async function load() {
   // Prefer the live server; fall back to the committed snapshot (static hosting / offline).
-  for (const url of ["/api/report", "data/report.json"]) {
+  // Static hosting (GitHub Pages) has no /api/report, so only ask for it when served by server.mjs
+  // on a local machine. Elsewhere go straight to the committed snapshot: no 404, no console error.
+  // server.mjs marks its index.html response with "x-launchpad-server"; plain static hosts don't.
+  let local = false;
+  try { local = (await fetch(location.href, { method: "HEAD", cache: "no-store" })).headers.get("x-launchpad-server") === "1"; } catch {}
+  const snapshot = new URL("data/report.json", new URL("./", location.href)).href;
+  for (const url of local ? ["/api/report", snapshot] : [snapshot]) {
     try {
       const res = await fetch(url, { cache: "no-store" });
       if (!res.ok) continue;

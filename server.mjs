@@ -54,7 +54,7 @@ createServer(async (req, res) => {
   if (!path.startsWith(PUBLIC)) { res.writeHead(403); return res.end(); }
   try {
     const body = await readFile(path);
-    res.writeHead(200, { "content-type": TYPES[extname(path)] || "application/octet-stream" });
+    res.writeHead(200, { "content-type": TYPES[extname(path)] || "application/octet-stream", "x-launchpad-server": "1" });
     res.end(body);
   } catch {
     res.writeHead(404, { "content-type": "text/plain" });
