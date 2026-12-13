@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Launchpad League · Solana's long tail, scored daily</title>
+  <meta name="description" content="A daily scoreboard for Solana launchpads and long-tail tokens, powered by Coingecko API onchain and market data." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#" aria-label="Launchpad League home">
+        <img src="favicon.svg" alt="" width="30" height="30" />
+        <span><strong>Launchpad League</strong><small>Solana's long tail, scored daily</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="status" id="status"><i></i><span>Loading…</span></span>
+        <label class="switch" title="Show which Coingecko endpoint powers each section">
+          <input type="checkbox" id="apiToggle" /><span>Show the API</span>
+        </label>
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle light and dark mode">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="app">
+    <section class="hero">
+      <div class="card champion" id="champion"><div class="skeleton"></div></div>
+      <div class="card insights">
+        <div class="card-head"><h2>Today's read</h2><span class="sources" data-src="insights"></span></div>
+        <ol id="insights" class="insight-list"><li class="skeleton"></li></ol>
+        <div class="post-box">
+          <div class="post-head"><span>Ready-to-post summary</span><span id="postCount" class="muted"></span></div>
+          <pre id="post"></pre>
+          <div class="btn-row">
+            <button class="btn primary" id="copyPost">Copy post</button>
+            <button class="btn" id="downloadCard">Download share card</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card" id="league-section">
+      <div class="card-head">
+        <div><h2>The league table</h2><p class="muted">Solana launchpads ranked on volume, pool health, buy pressure and share of brand-new pools. Stats cover each venue's 40 busiest pools over 24h, counting only pools with at least $1K of liquidity.</p></div>
+        <span class="sources" data-src="launchpads"></span>
+      </div>
+      <div class="table-wrap"><table class="league" id="league"></table></div>
+      <p class="formula muted" id="formula"></p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <div class="card-head"><div><h2>Where the volume is</h2><p class="muted">Share of 24h volume across tracked launchpad pools</p></div><span class="sources" data-src="launchpads"></span></div>
+        <div id="volShare"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h2>Where new tokens are born</h2><p class="muted" id="freshSub">Most recent Solana pools by venue</p></div><span class="sources" data-src="fresh"></span></div>
+        <div id="freshDex"></div>
+      </div>
+    </section>
+
+    <section class="card" id="afterlife-section">
+      <div class="card-head">
+        <div><h2>The afterlife</h2><p class="muted">How far listed launchpad coins sit from their all-time high. These are the survivors big enough to get a Coingecko listing, so the full picture is worse.</p></div>
+        <span class="sources" data-src="afterlife"></span>
+      </div>
+      <div class="tabs" id="cohortTabs" role="tablist"></div>
+      <div class="afterlife-grid">
+        <div id="histogram" class="chart"></div>
+        <div id="cohortStats" class="cohort-stats"></div>
+      </div>
+    </section>
+
+    <section class="grid-2 wide-left">
+      <div class="card">
+        <div class="card-head"><div><h2>Tail vs head</h2><p class="muted" id="tailSub">Equal-weight basket of the largest Pump.fun-ecosystem coins vs SOL, 30 days, indexed to 100</p></div><span class="sources" data-src="tailIndex"></span></div>
+        <div id="tailChart" class="chart"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h2>Basket, 30d</h2><p class="muted">Who carried the index</p></div></div>
+        <ul id="members" class="member-list"></ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div><h2>Fresh off the curve</h2><p class="muted">The busiest of Solana's newest pools, with risk flags. Mint and freeze authority are read straight from Solana.</p></div>
+        <span class="sources" data-src="fresh"></span>
+      </div>
+      <div class="table-wrap"><table class="pools" id="freshFeed"></table></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><div><h2>Trending on Solana</h2><p class="muted">Coingecko's trending pools on Solana right now</p></div><span class="sources" data-src="trending"></span></div>
+      <div class="table-wrap"><table class="pools" id="trending"></table></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><div><h2>Launchpad ecosystems</h2><p class="muted">Total market cap of each ecosystem category</p></div><span class="sources" data-src="ecosystems"></span></div>
+      <div id="ecosystems" class="eco-grid"></div>
+    </section>
+
+    <section class="card method">
+      <h2>Method</h2>
+      <ul>
+        <li><b>League score</b>: <span id="formula2"></span>.</li>
+        <li><b>Phantom volume</b>: 24h volume reported by pools holding under $1K of liquidity (drained, rugged or wash-traded). It is shown but never counted in the score.</li>
+        <li><b>Healthy pool</b>: at least $10K liquidity, not down 50% or more in 24h, and both buys and sells in 24h.</li>
+        <li><b>Afterlife</b>: drawdown from all-time high for every coin in a Coingecko category (top 250 by market cap), stablecoins excluded.</li>
+        <li><b>Onchain checks</b>: mint and freeze authority are read from the token's SPL mint account with Solana <code>getAccountInfo</code>. GT score and holder share come from Coingecko onchain token info (falling back to Solana <code>getTokenLargestAccounts</code>, which counts pool vaults, when the RPC allows it).</li>
+        <li>Nothing here is financial advice. Flags are heuristics, not verdicts.</li>
+      </ul>
+      <p class="muted" id="metaLine"></p>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <a class="attribution" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">
+      <img src="coingecko-mark.svg" alt="" width="20" height="20" /> Data by Coingecko API
+    </a>
+    <span class="muted">Solana network data via Solana JSON-RPC · Built for the Long Tail hackathon</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
