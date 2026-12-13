@@ -113,6 +113,8 @@ npm run check      # validate the saved report
 | --- | --- | --- |
 | ![](docs/screenshots/dashboard-dark.png) | ![](docs/screenshots/dashboard-light.png) | ![](docs/screenshots/mobile.png) |
 
+Full page: [docs/screenshots/full-page-dark.png](docs/screenshots/full-page-dark.png)
+
 ## Built during the hackathon
 
 Everything in this repo was written from scratch during the Long Tail build window (December 2026). It is not based on an existing project or a Builder Kit recipe.
