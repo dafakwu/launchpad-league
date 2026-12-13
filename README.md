@@ -6,6 +6,8 @@ Which launchpad is actually winning today, how many of its tokens survive, and d
 > Built for **Long Tail: a Coingecko API Hackathon on Solana**, track **Analytics, Data & Media**.
 > Data by [Coingecko API](https://www.coingecko.com/en/api).
 
+**Live demo:** https://dafakwu.github.io/launchpad-league/
+
 ![Launchpad League dashboard](docs/screenshots/dashboard-dark.png)
 
 ## The problem
@@ -89,7 +91,7 @@ Resilience:
 Needs Node 18+. No `npm install`: there are no dependencies.
 
 ```bash
-git clone <this repo> && cd launchpad-league
+git clone https://github.com/dafakwu/launchpad-league.git && cd launchpad-league
 cp .env.example .env        # optional: add COINGECKO_API_KEY and COINGECKO_PLAN
 npm start                   # http://localhost:8787
 ```
@@ -105,7 +107,7 @@ npm run check      # validate the saved report
 
 ### Static deploy
 
-`public/` is a complete static site. Deploy it to GitHub Pages, Vercel or Netlify, and refresh `public/data/report.json` with `npm run snapshot` on a schedule (for example a GitHub Action with the key stored as a secret).
+The live demo is hosted this way from the `gh-pages` branch. `public/` is a complete static site. Deploy it to GitHub Pages, Vercel or Netlify, and refresh `public/data/report.json` with `npm run snapshot` on a schedule (for example a GitHub Action with the key stored as a secret).
 
 ## Screenshots
 
